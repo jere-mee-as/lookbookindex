@@ -232,7 +232,7 @@
 {"n":"A Kind of Guise","c":"Germany","ci":"Munich","p":2,"cat":"Contemporary","g":"M","y":2009,"t":["travel-inspired"],"u":"akindofguise.com","s":"Travel-inspired","la":10.67,"logo":"covers/logos/a-kind-of-guise.webp"},
 {"n":"Carhartt WIP","c":"Germany","ci":"Weil am Rhein","p":2,"cat":"Heritage & workwear","g":"U","y":1994,"t":["work-in-progress"],"u":"carhartt-wip.com","s":"Workwear, European cut","la":4.62,"logo":"covers/logos/carhartt-wip.webp","logoAuto":false},
 {"n":"GmbH","c":"Germany","ci":"Berlin","p":3,"cat":"Designer","g":"M","y":2016,"t":["Berlin club"],"u":null,"s":"Berlin club"},
-{"n":"Ottolinger","c":"Germany","ci":"Berlin","p":3,"cat":"Designer","g":"W","y":null,"t":["deconstructed","burnt"],"u":"ottolinger.com","s":"Deconstructed, burnt"},
+{"n":"Ottolinger","c":"Germany","ci":"Berlin","p":3,"cat":"Designer","g":"W","y":null,"t":["deconstructed","burnt"],"u":"ottolinger.com","s":"Deconstructed, burnt","la":7.07,"logo":"covers/logos/ottolinger.webp","logoAuto":false},
 {"n":"Carhartt","c":"United States","ci":"Dearborn","p":1,"cat":"Heritage & workwear","g":"U","y":1889,"t":["duck canvas"],"u":"carhartt.com","s":"Duck canvas workwear","la":6.67,"logo":"covers/logos/carhartt.webp"},
 {"n":"Dickies","c":"United States","ci":"Fort Worth","p":1,"cat":"Heritage & workwear","g":"U","y":1922,"t":["work pants"],"u":"dickies.com","s":"Work pants","la":1.84,"logo":"covers/logos/dickies.webp"},
 {"n":"Levi's","c":"United States","ci":"San Francisco","p":1,"cat":"Denim","g":"U","y":1853,"t":["501s"],"u":"levi.com","s":"The 501","la":2.44,"logo":"covers/logos/levi-s.webp","logoAuto":false},
