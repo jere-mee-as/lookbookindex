@@ -69,36 +69,43 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 .tb { font-weight: 600; text-transform: uppercase; }
 
 /* brands */
-.bar2 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding: 0 0 18px; border-bottom: 1px solid var(--hair); margin-bottom: 4px; }
-.letters { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.sort { display: flex; gap: 14px; white-space: nowrap; }
-.sort span { color: var(--muted); }
-.sort .sep { color: var(--faint); }
+.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+.fbtn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; background: var(--ink); color: var(--bg); font-weight: 600; }
+.fbtn:focus-visible, .flink:focus-visible, .fpanel input:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.ftotal { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.fsum { margin: 0; flex: 1 1 200px; }
+.flink { all: unset; cursor: pointer; color: var(--muted); padding: 8px 0; }
+.flink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 #rand { color: var(--ink); }
-.sort button { all: unset; cursor: pointer; color: var(--muted); }
-.sort button:hover { color: var(--ink); }
-.sort button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
-.sort button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-.grp.wide { flex-direction: column; gap: 0; }
-.grp.wide h2 { width: auto; padding: 28px 0 6px; }
-.letters a.off { color: var(--faint); pointer-events: none; }
+.fpanel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--ink); }
+.fcol { display: flex; flex-direction: column; gap: 2px; }
+.fcol h2 { margin: 0 0 10px; font-size: 12px; font-weight: 600; }
+.fcol label { display: flex; align-items: center; gap: 10px; padding: 5px 0; cursor: pointer; }
+.fcol label.rg { font-weight: 600; }
+.fcol label.ct { padding-left: 24px; }
+.fcol label span:first-of-type { flex: 1; }
+.fcol label .k { color: var(--muted); font-weight: 400; }
+.fcol label.zero { color: var(--faint); }
+.fcol input { accent-color: var(--ink); width: 14px; height: 14px; margin: 0; }
+.thead { display: grid; grid-template-columns: var(--cols); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.thead .p, .row .p { text-align: right; }
+.list { --cols: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, .6fr); }
 .split { display: flex; gap: 40px; align-items: flex-start; }
 .list { flex: 1 1 auto; min-width: 0; }
-.grp { display: flex; gap: 24px; border-bottom: 1px solid var(--hair); scroll-margin-top: 96px; }
-.grp h2 { margin: 0; padding: 14px 0; width: 28px; flex: none; font-size: 12px; font-weight: 600; }
-.grp .rows { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.row { all: unset; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, .7fr); gap: 16px; padding: 13px 0; }
+.row { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: var(--cols); gap: 16px; align-items: baseline; padding: 8px 0; }
+.row.first { padding-top: 18px; }
+.row.first.brk { border-top: 1px solid var(--ink); }
 .row:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.row .co { font-size: 15px; font-weight: 600; letter-spacing: 0; }
 .row .n { font-weight: 600; text-transform: uppercase; }
 .row[aria-expanded="true"] .n, .row:hover .n { text-decoration: underline; text-underline-offset: 4px; }
-.row .s, .row .o { color: var(--muted); }
+.row .s, .row .p { color: var(--muted); }
 .card { flex: 0 0 340px; position: sticky; top: 90px; display: flex; flex-direction: column; gap: 6px; }
 .card .pic { margin-bottom: 14px; }
 .card .cn { font-weight: 600; text-transform: uppercase; font-size: 13px; }
 .facts { margin: 10px 0 0; display: grid; grid-template-columns: 84px 1fr; gap: 6px 12px; }
 .facts dt { color: var(--muted); text-transform: uppercase; }
 .facts dd { margin: 0; }
-.facts dd a { text-decoration: underline; text-underline-offset: 3px; }
 .out { display: flex; flex-direction: column; margin-top: 14px; border-top: 1px solid var(--hair); }
 .out a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--hair); text-transform: uppercase; }
 .inl { display: none; }
@@ -114,7 +121,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 
 .foot { padding: 0 max(32px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 28px) max(32px, env(safe-area-inset-left, 0px)); color: var(--muted); max-width: 1600px; margin: 0 auto; }
 
-@media (max-width: 1100px) { .card { display: none; } .inl { display: block; padding: 2px 0 18px; } .inl .facts { margin-top: 4px; } }
+@media (max-width: 1100px) { .fpanel { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card { display: none; } .inl { display: block; padding: 2px 0 18px; } .inl .facts { margin-top: 4px; } }
 @media (max-width: 760px) {
   .head { grid-template-columns: 1fr auto; padding-left: 16px; padding-right: 16px; gap: 14px 16px; }
   .mark { grid-column: 1 / -1; grid-row: 1; text-align: center; }
@@ -126,9 +133,12 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   .side { position: static; max-width: none; flex: 1 1 100%; flex-direction: row; gap: 18px; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; scrollbar-width: none; }
   .side::-webkit-scrollbar { display: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
-  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-  .row .o { display: none; }
-  .grp { gap: 14px; }
+  .thead { display: none; }
+  .list { --cols: minmax(0, 1fr) auto; }
+  .row .s { display: none; }
+  .row .co { grid-column: 1 / -1; font-size: 17px; padding-bottom: 4px; }
+  .row .co:empty { display: none; }
+  .fpanel { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .foot { padding-left: 16px; padding-right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } }
@@ -154,10 +164,14 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
       <div class="grid" id="grid"></div>
     </section>
     <section id="v-brands" hidden>
-      <div class="bar2">
-        <nav class="letters" id="letters" aria-label="Jump to"></nav>
-        <div class="sort" role="group" aria-label="Sort"><span>SORT</span><button type="button" data-s="az">A–Z</button><button type="button" data-s="region">REGION</button><button type="button" data-s="price">PRICE</button><span class="sep" aria-hidden="true">·</span><button type="button" id="rand">RANDOM</button></div>
+      <div class="fbar">
+        <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel">FILTER <span id="fmark">+</span></button>
+        <p class="ftotal" id="ftotal"></p>
+        <p class="fsum mu" id="fsum"></p>
+        <button type="button" class="flink" id="fclear" hidden>CLEAR</button>
+        <button type="button" class="flink" id="rand">RANDOM</button>
       </div>
+      <section class="fpanel" id="fpanel" aria-label="Filters" hidden></section>
       <div class="split">
         <div class="list" id="list"></div>
         <aside class="card" id="card" aria-live="polite"></aside>
@@ -193,12 +207,9 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   const pd = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null; };
   const t = (x) => { const p = pd(x.date); return p ? Date.UTC(p.y, p.m, p.d) : 0; };
   const when = (x) => { const p = pd(x.date); if (!p) return ""; return x.approx ? MON[p.m] + " " + p.y : p.d + " " + MON[p.m]; };
-  const key2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const letterOf = (n) => { const k = n.normalize("NFD").replace(/[̀-ͯ]/g, "")[0].toUpperCase(); return /[A-Z]/.test(k) ? k : "#"; };
 
   let brands = [], drops = [], byKey = new Map(), latest = new Map();
-  let saved = null; try { saved = localStorage.getItem("lbi-sort"); } catch (e) {}
-  const st = { view: "just", cat: "", q: "", sel: null, sort: ["az", "region", "price"].includes(saved) ? saved : "az" };
+  const st = { view: "just", cat: "", q: "", sel: null, open: false, f: { regions: [], countries: [], prices: [], cats: [] } };
 
   function pic(cover, name, logo) {
     const d = el("div", logo ? "pic logo" : "pic");
@@ -213,7 +224,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
     st.view = h === "brands" || h === "index" ? "brands" : h === "elsewhere" ? "elsewhere" : "just";
     for (const v of ["just", "brands", "elsewhere"]) $("#v-" + v).hidden = v !== st.view;
     document.querySelectorAll(".nav a").forEach((a) => a.dataset.v === st.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-    $("#side").hidden = st.view === "elsewhere";
+    $("#side").hidden = st.view !== "just";
   }
   addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
 
@@ -248,21 +259,19 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   }
 
   // ---------- brands ----------
-  function shown() {
+  function hit(b) {
     const words = st.q.toLowerCase().split(/\s+/).map(key).filter(Boolean);
-    return brands.filter((b) => {
-      if (st.cat && b.cat !== st.cat) return false;
-      if (words.length) { const h = key([b.n, b.s, b.c, b.ci, b.cat, (b.t || []).join(" "), (b.w || []).join(" ")].join(" ")); if (!words.every((w) => h.includes(w))) return false; }
-      return true;
-    });
+    if (!words.length) return true;
+    const h = key([b.n, b.s, b.c, b.ci, b.cat, (b.t || []).join(" ")].join(" "));
+    return words.every((w) => h.includes(w));
   }
+  function shown() { return brands.filter((b) => hit(b) && pass(b)); }
   function details(b, wrap) {
     const lt = latest.get(key(b.n));
     const dl = el("dl", "facts");
     const add = (k, v) => { if (v) dl.append(el("dt", null, k), el("dd", null, v)); };
     add("From", [b.ci, b.c].filter(Boolean).join(", ")); add("Est.", b.y ? String(b.y) : ""); add("Category", b.cat); add("Price", TIER[b.p] || "");
     if (lt) add("Latest", [lt.season, when(lt)].filter(Boolean).join(" · "));
-    if (b.w && b.w.length) { const dd = el("dd"); b.w.forEach((w, i) => { if (i) dd.append(", "); dd.append(ext("https://jere.ing/worlds/" + key2(w) + "/", w)); }); dl.append(el("dt", null, "World"), dd); }
     wrap.append(dl);
     const o = el("div", "out");
     const L = (href, txt) => { const a = ext(href, txt); a.append(el("span", null, "↗")); o.append(a); };
@@ -288,53 +297,80 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
     const r = [...document.querySelectorAll(".row")].find((x) => x.dataset.n === n);
     if (r) { const b = brands.find((x) => x.n === n); const box = el("div", "inl"); if (b.logo && okCover(b.logo)) { const lg = el("img", "inlogo"); lg.src = b.logo; lg.alt = b.n + " logo"; box.append(lg); } details(b, box); r.after(box); }
   }
+  const tog = (a, v) => a.includes(v) ? a.filter((x) => x !== v) : a.concat([v]);
+  function pass(b, skip) {
+    const f = st.f;
+    if (skip !== "place" && f.regions.length) {
+      const r = REGION[b.c] || "Elsewhere";
+      if (!f.regions.includes(r)) return false;
+      const picked = f.countries.filter((c) => (REGION[c] || "Elsewhere") === r);
+      if (picked.length && !picked.includes(b.c)) return false;
+    }
+    if (skip !== "price" && f.prices.length && !f.prices.includes(b.p)) return false;
+    if (skip !== "cat" && f.cats.length && !f.cats.includes(b.cat)) return false;
+    return true;
+  }
+  function renderPanel() {
+    const P = $("#fpanel"); P.replaceChildren();
+    const base = brands.filter(hit);
+    const cnt = (test, skip) => base.filter((b) => pass(b, skip) && test(b)).length;
+    const box = (label, n, on, change, cls) => {
+      const l = el("label", [cls, n || on ? "" : "zero"].filter(Boolean).join(" ") || null);
+      const i = el("input"); i.type = "checkbox"; i.checked = on; i.onchange = change;
+      l.append(i, el("span", null, label), el("span", "k", String(n)));
+      return l;
+    };
+    const update = () => { renderPanel(); renderBrands(); };
+    const c1 = el("div", "fcol"); c1.append(el("h2", null, "REGION · COUNTRY"));
+    for (const r of REGIONS) {
+      const on = st.f.regions.includes(r);
+      c1.append(box(r, cnt((b) => REGION[b.c] === r, "place"), on, () => { st.f.regions = tog(st.f.regions, r); st.f.countries = st.f.countries.filter((c) => REGION[c] !== r); update(); }, "rg"));
+      if (!on) continue;
+      const cs = {}; brands.forEach((b) => { if (REGION[b.c] === r) cs[b.c] = (cs[b.c] || 0) + 1; });
+      Object.keys(cs).sort((a, b) => cs[b] - cs[a] || a.localeCompare(b)).forEach((c) =>
+        c1.append(box(c, cnt((b) => b.c === c, "place"), st.f.countries.includes(c), () => { st.f.countries = tog(st.f.countries, c); update(); }, "ct")));
+    }
+    const c2 = el("div", "fcol"); c2.append(el("h2", null, "PRICE"));
+    [1, 2, 3, 4].forEach((p) => c2.append(box(TIER[p], cnt((b) => b.p === p, "price"), st.f.prices.includes(p), () => { st.f.prices = tog(st.f.prices, p); update(); })));
+    const c3 = el("div", "fcol"); c3.append(el("h2", null, "CATEGORY"));
+    CATS.forEach((c) => c3.append(box(c, cnt((b) => b.cat === c, "cat"), st.f.cats.includes(c), () => { st.f.cats = tog(st.f.cats, c); update(); })));
+    P.append(c1, c2, c3);
+  }
   function renderBrands() {
     const L = $("#list"); L.replaceChildren();
-    const r = shown().sort((a, b) => a.n.localeCompare(b.n));
-    const az = st.sort === "az";
-    const groupOf = st.sort === "region" ? (b) => REGION[b.c] || "Elsewhere" : st.sort === "price" ? (b) => TIER[b.p] || "Unpriced" : (b) => letterOf(b.n);
-    const order = st.sort === "region" ? REGIONS : st.sort === "price" ? [4, 3, 2, 1].map((p) => TIER[p]) : ["#"].concat("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));
-    const groups = new Map(order.map((k) => [k, []]));
-    r.forEach((b) => { const k = groupOf(b); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b); });
-    const ids = new Map([...groups.keys()].map((k, i) => [k, "G-" + i]));
-    const label = (k) => az ? k : k.toUpperCase();
-    const lt = $("#letters"); lt.replaceChildren();
-    for (const [k, list] of groups) {
-      if (!az && !list.length) continue;
-      const a = el("a", list.length ? null : "off", label(k)); a.href = "#brands";
-      if (list.length) a.onclick = (e) => { e.preventDefault(); document.getElementById(ids.get(k)).scrollIntoView({ block: "start" }); };
-      else { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; }
-      lt.append(a);
-    }
-    document.querySelectorAll(".sort button[data-s]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === st.sort)));
+    const r = shown().sort((a, b) => a.c.localeCompare(b.c) || a.n.localeCompare(b.n));
+    const f = st.f, bits = [];
+    if (f.regions.length) bits.push(f.regions.map((g) => { const cs = f.countries.filter((c) => REGION[c] === g); return cs.length ? cs.join(", ") : g; }).join(", "));
+    if (f.prices.length) bits.push(f.prices.slice().sort().map((p) => TIER[p]).join(", "));
+    if (f.cats.length) bits.push(f.cats.join(", "));
+    $("#ftotal").textContent = r.length + (r.length === 1 ? " brand" : " brands");
+    $("#fsum").textContent = bits.join(" · ");
+    $("#fclear").hidden = !bits.length;
     if (!r.length) { L.append(el("p", "empty", "No brands match.")); $("#card").replaceChildren(); return; }
-    for (const [k, list] of groups) {
-      if (!list.length) continue;
-      const sec = el("section", az ? "grp" : "grp wide"); sec.id = ids.get(k);
-      sec.append(el("h2", null, label(k)));
-      const rows = el("div", "rows");
-      for (const b of list) {
-        const row = el("button", "row"); row.type = "button"; row.dataset.n = b.n; row.setAttribute("aria-expanded", "false");
-        row.append(el("span", "n", b.n), el("span", "s", b.s || ""), el("span", "o", b.c));
-        row.onclick = () => { if (st.sel === b.n && !matchMedia("(min-width: 1101px)").matches) { st.sel = null; select(null, true); } else select(b.n, true); };
-        rows.append(row);
-      }
-      sec.append(rows); L.append(sec);
-    }
+    const th = el("div", "thead mu"); th.setAttribute("aria-hidden", "true"); th.append(el("span", null, "COUNTRY"), el("span", null, "BRAND"), el("span", "s", "STYLE"), el("span", "p", "PRICE")); L.append(th);
+    r.forEach((b, i) => {
+      const first = !i || r[i - 1].c !== b.c;
+      const row = el("button", "row" + (first ? " first" : "") + (first && i ? " brk" : "")); row.type = "button"; row.dataset.n = b.n; row.setAttribute("aria-expanded", "false");
+      row.append(el("span", "co", first ? b.c : ""), el("span", "n", b.n), el("span", "s", b.s || ""), el("span", "p", TIER[b.p] || ""));
+      row.onclick = () => { if (st.sel === b.n && !matchMedia("(min-width: 1101px)").matches) { st.sel = null; select(null, true); } else select(b.n, true); };
+      L.append(row);
+    });
     if (!st.sel || !r.some((b) => b.n === st.sel)) st.sel = matchMedia("(min-width: 1101px)").matches ? r[0].n : null;
     select(st.sel, true);
   }
 
+  $("#fbtn").onclick = () => {
+    st.open = !st.open;
+    $("#fbtn").setAttribute("aria-expanded", String(st.open)); $("#fmark").textContent = st.open ? "−" : "+";
+    $("#fpanel").hidden = !st.open; if (st.open) renderPanel();
+  };
+  $("#fclear").onclick = () => { st.f = { regions: [], countries: [], prices: [], cats: [] }; if (st.open) renderPanel(); renderBrands(); };
   $("#rand").onclick = () => {
     const list = shown().filter((b) => b.n !== st.sel);
     if (!list.length) return;
     const pick = list[Math.floor(Math.random() * list.length)];
     select(pick.n, true);
   };
-  document.querySelectorAll(".sort button[data-s]").forEach((b) => { b.onclick = () => {
-    st.sort = b.dataset.s; try { localStorage.setItem("lbi-sort", st.sort); } catch (e) {}
-    renderBrands(); $("#v-brands").scrollIntoView({ block: "start" }); scrollTo(0, 0);
-  }; });
 
   // ---------- elsewhere ----------
   function renderElsewhere() {
@@ -350,7 +386,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   let tm;
   $("#q").addEventListener("input", (e) => {
     clearTimeout(tm);
-    tm = setTimeout(() => { st.q = e.target.value; if (st.view !== "brands") location.hash = "brands"; renderBrands(); }, 90);
+    tm = setTimeout(() => { st.q = e.target.value; if (st.view !== "brands") location.hash = "brands"; if (st.open) renderPanel(); renderBrands(); }, 90);
   });
 
   // ---------- boot ----------
