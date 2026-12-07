@@ -98,6 +98,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 .facts { margin: 10px 0 0; display: grid; grid-template-columns: 84px 1fr; gap: 6px 12px; }
 .facts dt { color: var(--muted); text-transform: uppercase; }
 .facts dd { margin: 0; }
+.facts dd a { text-decoration: underline; text-underline-offset: 3px; }
 .out { display: flex; flex-direction: column; margin-top: 14px; border-top: 1px solid var(--hair); }
 .out a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--hair); text-transform: uppercase; }
 .inl { display: none; }
@@ -109,6 +110,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 .col h2 { margin: 0; font-size: 12px; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
 .site { display: flex; flex-direction: column; gap: 6px; }
 .site .sn { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.gate { align-self: flex-start; margin-top: 2px; padding: 2px 6px; border: 1px solid var(--ink); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 
 .foot { padding: 0 max(32px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 28px) max(32px, env(safe-area-inset-left, 0px)); color: var(--muted); max-width: 1600px; margin: 0 auto; }
 
@@ -176,7 +178,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   const REGION = { "France":"Europe","Italy":"Europe","United Kingdom":"Europe","Spain":"Europe","Germany":"Europe","Belgium":"Europe","Netherlands":"Europe","Sweden":"Europe","Denmark":"Europe","Norway":"Europe","Switzerland":"Europe","Japan":"Asia","South Korea":"Asia","China":"Asia","Hong Kong":"Asia","India":"Asia","United States":"North America","Canada":"North America","Mexico":"Latin America","Brazil":"Latin America","Argentina":"Latin America","Colombia":"Latin America","Nigeria":"Africa","South Africa":"Africa","Australia":"Oceania" };
   const REGIONS = ["Europe", "North America", "Asia", "Latin America", "Africa", "Oceania"];
   const ELSEWHERE = [
-    ["Runway", [["Vogue Runway","Every show, every season","https://www.vogue.com/fashion-shows"],["Tagwalk","Search runways by item","https://www.tag-walk.com/en/"],["NOWFASHION","Live show coverage","https://nowfashion.com/"]]],
+    ["Runway", [["Vogue Runway","Every show, every season","https://www.vogue.com/fashion-shows","Subscribers only"],["Tagwalk","Search runways by item","https://www.tag-walk.com/en/","Free account"],["NOWFASHION","Live show coverage","https://nowfashion.com/"]]],
     ["Shop", [["SSENSE","Designer menswear","https://www.ssense.com/en-us/men"],["Mr Porter","Luxury menswear","https://www.mrporter.com/en-us/"]]],
     ["Read", [["SSENSE Editorial","Essays and interviews","https://www.ssense.com/en-us/editorial"],["Fantastic Man","Men’s magazine","https://www.fantasticman.com/"],["Permanent Style","Tailoring and craft","https://www.permanentstyle.com/"],["The Rake","Classic elegance","https://therake.com/us/"],["Highsnobiety","Streetwear and drops","https://www.highsnobiety.com/"],["Dazed","Fashion and culture","https://www.dazeddigital.com/"]]],
     ["Industry", [["Pitti Immagine","Florence menswear fair","https://www.pittimmagine.com/"],["Models.com","Models and credits","https://models.com/"]]]
@@ -191,6 +193,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   const pd = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null; };
   const t = (x) => { const p = pd(x.date); return p ? Date.UTC(p.y, p.m, p.d) : 0; };
   const when = (x) => { const p = pd(x.date); if (!p) return ""; return x.approx ? MON[p.m] + " " + p.y : p.d + " " + MON[p.m]; };
+  const key2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const letterOf = (n) => { const k = n.normalize("NFD").replace(/[̀-ͯ]/g, "")[0].toUpperCase(); return /[A-Z]/.test(k) ? k : "#"; };
 
   let brands = [], drops = [], byKey = new Map(), latest = new Map();
@@ -239,6 +242,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
       a.append(x.cover ? pic(x.cover, nm) : b.logo ? pic(b.logo, nm, true) : pic(null, nm), el("span", "tb", nm));
       if (b.s) a.append(el("span", "mu", b.s));
       a.append(el("span", "mu", [x.season, when(x)].filter(Boolean).join(" · ")));
+      if (x.paid) a.append(el("span", "gate", "Subscribers only"));
       g.append(a);
     }
   }
@@ -248,7 +252,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
     const words = st.q.toLowerCase().split(/\s+/).map(key).filter(Boolean);
     return brands.filter((b) => {
       if (st.cat && b.cat !== st.cat) return false;
-      if (words.length) { const h = key([b.n, b.s, b.c, b.ci, b.cat, (b.t || []).join(" ")].join(" ")); if (!words.every((w) => h.includes(w))) return false; }
+      if (words.length) { const h = key([b.n, b.s, b.c, b.ci, b.cat, (b.t || []).join(" "), (b.w || []).join(" ")].join(" ")); if (!words.every((w) => h.includes(w))) return false; }
       return true;
     });
   }
@@ -258,12 +262,13 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
     const add = (k, v) => { if (v) dl.append(el("dt", null, k), el("dd", null, v)); };
     add("From", [b.ci, b.c].filter(Boolean).join(", ")); add("Est.", b.y ? String(b.y) : ""); add("Category", b.cat); add("Price", TIER[b.p] || "");
     if (lt) add("Latest", [lt.season, when(lt)].filter(Boolean).join(" · "));
+    if (b.w && b.w.length) { const dd = el("dd"); b.w.forEach((w, i) => { if (i) dd.append(", "); dd.append(ext("https://jere.ing/worlds/" + key2(w) + "/", w)); }); dl.append(el("dt", null, "World"), dd); }
     wrap.append(dl);
     const o = el("div", "out");
     const L = (href, txt) => { const a = ext(href, txt); a.append(el("span", null, "↗")); o.append(a); };
     if (lt && httpsUrl(lt.url)) L(lt.url, "Latest collection");
     L("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(b.n + " lookbook"), "Lookbooks");
-    L("https://www.google.com/search?q=" + encodeURIComponent(b.n + " site:vogue.com/fashion-shows"), "Runway");
+    L("https://www.google.com/search?q=" + encodeURIComponent(b.n + " site:vogue.com/fashion-shows"), "Runway · Vogue, subscribers only");
     if (b.u) L("https://" + b.u, b.u);
     wrap.append(o);
   }
@@ -336,7 +341,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
     const C = $("#cols");
     for (const [h, items] of ELSEWHERE) {
       const col = el("section", "col"); col.append(el("h2", "up", h));
-      for (const [n, w, u] of items) { const a = ext(u, null); a.className = "site"; a.append(el("span", "sn", n + " ↗"), el("span", "mu", w)); col.append(a); }
+      for (const [n, w, u, gate] of items) { const a = ext(u, null); a.className = "site"; a.append(el("span", "sn", n + " ↗"), el("span", "mu", w)); if (gate) a.append(el("span", "gate", gate)); col.append(a); }
       C.append(col);
     }
   }
