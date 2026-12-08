@@ -148,7 +148,7 @@
 {"n":"Human Made","c":"Japan","ci":"Tokyo","p":2,"cat":"Streetwear","g":"U","y":2010,"t":["Nigo","vintage graphic"],"u":"humanmade.jp","s":"Nigo, vintage graphics","la":1.16,"logo":"covers/logos/human-made.webp","logoAuto":false},
 {"n":"WTAPS","c":"Japan","ci":"Tokyo","p":3,"cat":"Streetwear","g":"M","y":1996,"t":["military"],"u":"wtaps.com","s":"Military streetwear","la":4.1,"logo":"covers/logos/wtaps.webp","logoAuto":false},
 {"n":"Uniqlo","c":"Japan","ci":"Tokyo","p":1,"cat":"High street & basics","g":"U","y":1984,"t":["LifeWear basics"],"u":"uniqlo.com","s":"Japanese basics","la":1,"logo":"covers/logos/uniqlo.webp"},
-{"n":"Uniqlo U","c":"Japan","ci":"Tokyo","p":1,"cat":"High street & basics","g":"U","y":2016,"t":["Lemaire-designed basics"],"u":"uniqlo.com","s":"Lemaire-designed basics"},
+{"n":"Uniqlo U","c":"Japan","ci":"Tokyo","p":1,"cat":"High street & basics","g":"U","y":2016,"t":["Lemaire-designed basics"],"u":"uniqlo.com","s":"Lemaire-designed basics","la":2.25,"logo":"covers/logos/uniqlo-u.webp"},
 {"n":"Muji","c":"Japan","ci":"Tokyo","p":1,"cat":"High street & basics","g":"U","y":1980,"t":["no-brand basics"],"u":"muji.com","s":"No-brand basics","la":1.54,"logo":"covers/logos/muji.webp"},
 {"n":"Junya Watanabe","c":"Japan","ci":"Tokyo","p":4,"cat":"Avant-garde","g":"U","y":1992,"t":["patchwork","collabs"],"u":null,"s":"Patchwork, collabs"},
 {"n":"Hed Mayner","c":"France","ci":"Paris","p":3,"cat":"Designer","g":"M","y":2015,"t":["oversized","drape"],"u":"hedmayner.com","s":"Oversized drape"},
