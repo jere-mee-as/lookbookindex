@@ -45,7 +45,9 @@
     "approx": false,
     "summary": "Ian Griffiths's mostly black-and-white collection with a late burgundy turn, built on sleeveless blazers, tailored vests, Bermuda shorts, pencil skirts and camel coats in a London bistro-themed lookbook.",
     "url": "https://theimpression.com/max-mara-pre-fall-2027-fashion-show/",
-    "source": "The Impression"
+    "source": "The Impression",
+    "ia": 0.67,
+    "cover": "covers/max-mara-prefall-2027.webp"
   },
   {
     "id": "ami-paris-cny-2027",
@@ -93,7 +95,9 @@
     "approx": false,
     "summary": "Alessandro Michele's 70-look lookbook, shot by Johnny Dufort, pairs anoraks, parkas, track jackets and slogan sweatshirts with lace slips, embellished cocktail dresses and a tiered black lace gown.",
     "url": "https://theimpression.com/valentino-pre-fall-2027-fashion-show/",
-    "source": "The Impression"
+    "source": "The Impression",
+    "ia": 0.67,
+    "cover": "covers/valentino-prefall-2027.webp"
   },
   {
     "id": "palace-tnf-purple-label-fw26",
@@ -153,7 +157,9 @@
     "approx": false,
     "summary": "First collaboration since 2024: an all-black tumbled-leather Superstar with suede stripes and a skull heel motif, releasing Dec 12 for ¥24,200.",
     "url": "https://sneakernews.com/2026/12/08/neighborhood-adidas-superstar-black/",
-    "source": "Sneaker News"
+    "source": "Sneaker News",
+    "ia": 1.43,
+    "cover": "covers/neighborhood-adidas-superstar-2026.webp"
   },
   {
     "id": "undefeated-malbon-holiday-2026",
